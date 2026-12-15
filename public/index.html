@@ -64,7 +64,7 @@
     margin-bottom: 2rem;
   }
 
-  .field input, .field select {
+  .field input, .field select, #free-room-info input {
     width: 100%;
     padding: 0.75rem 1rem;
     background: var(--surface-2);
@@ -77,7 +77,7 @@
     transition: border-color 0.2s;
   }
 
-  .field input:focus, .field select:focus {
+  .field input:focus, .field select:focus, #free-room-info input:focus {
     border-color: var(--accent);
   }
 
@@ -1280,6 +1280,59 @@
   }
   .studio-ss-thumb:hover .studio-ss-time { opacity: 1; }
 
+  /* ── Free Mode: first-visit info ── */
+  body.free-landing .lobby-card { max-width: 540px; }
+  .free-intro {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--text);
+    margin: -1rem 0 1.5rem;
+  }
+  .free-info {
+    text-align: left;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-dim);
+  }
+  .free-info-heading {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 0.6rem;
+  }
+  .free-info strong { color: var(--text); font-weight: 600; }
+  .free-steps { margin: 0 0 1.5rem; padding-left: 1.2rem; }
+  .free-steps li { margin-bottom: 0.5rem; padding-left: 0.2rem; }
+  .free-notes { list-style: none; margin: 0 0 1.5rem; padding: 0; }
+  .free-notes li { display: flex; gap: 0.6rem; margin-bottom: 0.5rem; }
+  .free-notes li > span:first-child { flex-shrink: 0; width: 1.2rem; text-align: center; }
+  .free-upsell {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+  }
+  .free-upsell a { display: block; margin-top: 0.35rem; color: var(--accent); font-weight: 600; text-decoration: none; }
+  .free-upsell a:hover { text-decoration: underline; }
+  #free-room-info { text-align: left; }
+  #free-room-info input { display: block; font-size: 0.85rem; padding: 0.6rem 0.8rem; }
+  .free-room-hint {
+    text-align: left;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    margin-bottom: 1rem;
+  }
+
   /* ── Demo Mode Banner ── */
   body.demo-mode-active { padding-top: 2.5rem; }
 
@@ -1418,12 +1471,53 @@
 
     <!-- Free mode, no ?room= yet: just offer to create one -->
     <div id="free-create" style="display:none; margin-bottom:1rem;">
+      <p class="free-intro">
+        A free online studio for recording podcasts and interviews. Create a room, send
+        your guests a link, and talk face to face. Each person's microphone is recorded
+        at full quality right in their own browser. Nobody needs an account or an install.
+      </p>
       <button class="btn btn-primary" id="create-room-btn" style="width:100%;">Create a room</button>
       <div style="font-size:0.8rem; color:var(--text-dim); margin-top:0.5rem;">You'll get a link to share with your guests.</div>
+
+      <div class="free-info">
+        <div class="free-info-heading">How it works</div>
+        <ol class="free-steps">
+          <li><strong>Create a room.</strong> You become its host and get two links: one to share with guests, and a private host link for yourself.</li>
+          <li><strong>Invite your guests.</strong> Anyone who opens the room link joins as a guest. They pick a mic, type their name, and they're in.</li>
+          <li><strong>Record.</strong> Everyone sees and hears each other live, while each person's own mic is recorded separately in their browser.</li>
+          <li><strong>Collect the tracks.</strong> When you're done, each person downloads their own recording and sends it to the host to edit together.</li>
+        </ol>
+
+        <div class="free-info-heading">Good to know</div>
+        <ul class="free-notes">
+          <li><span>&#128274;</span><span><strong>Nothing is stored on our server.</strong> Recordings stay in each person's browser until they download them.</span></li>
+          <li><span>&#128101;</span><span>Up to <strong id="free-max-participants">5</strong> people per room.</span></li>
+          <li><span>&#9203;</span><span>A room closes after <strong id="free-idle-time">2 hours</strong> with nobody in it, and its links stop working.</span></li>
+          <li><span>&#127911;</span><span>Use headphones to stop echo, and Chrome, Edge or Firefox on a computer for the best results.</span></li>
+        </ul>
+
+        <div class="free-upsell">
+          This free studio covers recording only. The full Podcast Studio adds episode prep
+          notes, an editor, saved recordings and your own branding.
+          <a href="https://doyourpod.com" target="_blank" rel="noopener">Get your own studio &rarr;</a>
+        </div>
+      </div>
     </div>
 
     <!-- Free mode, inside a room: shows the link to share -->
     <div id="free-room-info" style="display:none; margin-bottom:1rem; font-size:0.8rem; color:var(--text-dim);">
+      <!-- Shown to guests: they arrived from a link and may not know what this is -->
+      <div id="free-guest-intro" class="free-room-hint" style="display:none;">
+        You've been invited to record a podcast. Choose your microphone, type your name
+        and click <strong>Join Studio</strong>. Your voice is recorded in your own browser.
+        When the session ends, download your recording and send it to the host.
+      </div>
+      <!-- Shown to the host: what to do with the links below -->
+      <div id="free-host-intro" class="free-room-hint" style="display:none;">
+        Your room is ready. Send the link below to your guests, then join the studio.
+        When you've finished recording, ask each guest to download their recording and
+        send it to you.
+      </div>
       Share this link to invite others:
       <input type="text" id="free-room-link" readonly style="margin-top:0.35rem;" onclick="this.select()" />
       <div id="free-host-info" style="display:none; margin-top:0.75rem;">
@@ -1861,7 +1955,7 @@ async function loadConfig() {
     state.freeMode = !!cfg.freeMode;
     state.wipeIntervalMinutes = cfg.wipeIntervalMinutes || 25;
     if (state.demoMode) initDemoMode();
-    if (state.freeMode) initFreeMode();
+    if (state.freeMode) initFreeMode(cfg);
   } catch {}
 }
 
@@ -1889,7 +1983,15 @@ function getHostKey() {
 }
 if (hasRoomParam) captureHostKey();
 
-function initFreeMode() {
+function formatMinutes(min) {
+  if (min % 60 === 0) { const h = min / 60; return `${h} hour${h === 1 ? "" : "s"}`; }
+  return `${min} minute${min === 1 ? "" : "s"}`;
+}
+
+function initFreeMode(cfg = {}) {
+  if (cfg.freeMaxParticipants) document.getElementById("free-max-participants").textContent = cfg.freeMaxParticipants;
+  if (cfg.freeRoomIdleMinutes) document.getElementById("free-idle-time").textContent = formatMinutes(cfg.freeRoomIdleMinutes);
+
   // No shared password, and no prep/settings to link to.
   document.getElementById("password-field").style.display = "none";
   document.getElementById("lobby-links").style.display = "none";
@@ -1897,7 +1999,8 @@ function initFreeMode() {
   applyTabVisibility(studioSettings.disabledTabs);
 
   if (!hasRoomParam) {
-    // Landing: nothing to join yet, so offer to create a room instead.
+    // Landing: nothing to join yet, so explain the studio and offer to create a room.
+    document.body.classList.add("free-landing");
     document.getElementById("free-create").style.display = "";
     for (const id of ["name-field", "join-btn", "auth-error"]) document.getElementById(id).style.display = "none";
     document.querySelectorAll("[data-lobby-media]").forEach((el) => (el.style.display = "none"));
@@ -1907,6 +2010,7 @@ function initFreeMode() {
   link.value = `${location.origin}/?room=${encodeURIComponent(state.room)}`;
   document.getElementById("free-room-info").style.display = "";
   const hostKey = getHostKey();
+  document.getElementById(hostKey ? "free-host-intro" : "free-guest-intro").style.display = "";
   if (hostKey) {
     document.getElementById("free-host-link").value = `${location.origin}/?room=${encodeURIComponent(state.room)}&host=${encodeURIComponent(hostKey)}`;
     document.getElementById("free-host-info").style.display = "";

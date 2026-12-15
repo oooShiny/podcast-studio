@@ -222,7 +222,16 @@ const server = http.createServer((req, res) => {
 
   if (req.method === "GET" && req.url === "/api/config") {
     res.writeHead(200, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ demoMode: DEMO_MODE, freeMode: FREE_MODE, wipeIntervalMinutes: DEMO_WIPE_INTERVAL_MINUTES }));
+    res.end(JSON.stringify({
+      demoMode: DEMO_MODE,
+      freeMode: FREE_MODE,
+      wipeIntervalMinutes: DEMO_WIPE_INTERVAL_MINUTES,
+      // Shown in the free-mode lobby's "Good to know" list.
+      ...(FREE_MODE && {
+        freeMaxParticipants: freeModeModule.MAX_PARTICIPANTS,
+        freeRoomIdleMinutes: freeModeModule.ROOM_IDLE_MINUTES,
+      }),
+    }));
     return;
   }
 
