@@ -210,6 +210,12 @@
   .sidebar-handle:hover { color: var(--accent); background: var(--surface-2); }
   .sidebar-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   @media (prefers-reduced-motion: reduce) { .sidebar-handle svg { transition: none; } }
+  /* Phones use the control-bar button instead of the edge tab */
+  .ctrl-btn.sidebar-toggle-bar { display: none; }
+  @media (max-width: 640px) {
+    .sidebar-handle { display: none; }
+    .ctrl-btn.sidebar-toggle-bar { display: flex; }
+  }
 
   /* ── Participant Grid ── */
   @font-face {
@@ -1531,6 +1537,7 @@
         <button class="ctrl-btn record-btn" id="record-btn" title="Start Recording">REC</button>
         <button class="ctrl-btn" id="marker-btn" title="Add Marker" aria-label="Add marker" style="display:none;">🚩</button>
         <button class="ctrl-btn" id="downloads-btn" title="Downloads" aria-label="Downloads"><img class="btn-icon" src="icons/downloads.webp" alt=""></button>
+        <button class="ctrl-btn sidebar-toggle-bar" id="sidebar-toggle-bar" type="button" title="Show sidebar" aria-label="Show sidebar" aria-controls="sidebar" aria-expanded="false"><img class="btn-icon" src="icons/sidebar.webp" alt=""></button>
         <button class="ctrl-btn leave-btn" id="leave-btn" title="Leave" aria-label="Leave studio">✕</button>
       </div>
 
@@ -4083,19 +4090,23 @@ document.getElementById("studio-cam-select").addEventListener("change", async (e
 // ═══════════════════════════════════════════════
 //  SIDEBAR & TABS
 // ═══════════════════════════════════════════════
-document.getElementById("sidebar-toggle").addEventListener("click", (e) => {
+// Two toggles share one state: the right-edge tab (desktop/tablet) and a
+// control-bar button (phones). Keep both labels in sync.
+const sidebarToggles = [document.getElementById("sidebar-toggle"), document.getElementById("sidebar-toggle-bar")].filter(Boolean);
+sidebarToggles.forEach((btn) => btn.addEventListener("click", () => {
   const sidebar = document.getElementById("sidebar");
   const open = sidebar.classList.toggle("active");
-  const handle = e.currentTarget;
   const label = open ? "Hide sidebar" : "Show sidebar";
-  handle.setAttribute("aria-expanded", String(open));
-  handle.setAttribute("aria-label", label);
-  handle.title = label;
+  sidebarToggles.forEach((t) => {
+    t.setAttribute("aria-expanded", String(open));
+    t.setAttribute("aria-label", label);
+    t.title = label;
+  });
   // Load server clips on first open
   if (sidebar.classList.contains("active") && serverClips.length === 0) {
     loadServerClips();
   }
-});
+}));
 
 // Sidebar resize drag
 (() => {
