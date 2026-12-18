@@ -181,6 +181,40 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
+    position: relative;
+  }
+
+  /* Sidebar toggle: a tab on the right edge of the stage, next to where the sidebar opens */
+  .sidebar-handle {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    z-index: 20;
+    width: 32px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-right: none;
+    border-radius: 10px 0 0 10px;
+    cursor: pointer;
+    transition: color 0.15s ease-out, background-color 0.15s ease-out;
+  }
+  .sidebar-handle svg { display: block; transition: transform 0.2s ease-out; }
+  .sidebar-handle[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .sidebar-handle:hover { color: var(--accent); background: var(--surface-2); }
+  .sidebar-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .sidebar-handle svg { transition: none; } }
+  /* Phones use the control-bar button instead of the edge tab */
+  .ctrl-btn.sidebar-toggle-bar { display: none; }
+  @media (max-width: 640px) {
+    .sidebar-handle { display: none; }
+    .ctrl-btn.sidebar-toggle-bar { display: flex; }
   }
 
   /* ── Participant Grid ── */
@@ -1598,7 +1632,7 @@
         <button class="ctrl-btn record-btn" id="record-btn" title="Start Recording">REC</button>
         <button class="ctrl-btn" id="marker-btn" title="Add Marker" aria-label="Add marker" style="display:none;">🚩</button>
         <button class="ctrl-btn" id="downloads-btn" title="Downloads" aria-label="Downloads"><img class="btn-icon" src="icons/downloads.webp" alt=""></button>
-        <button class="ctrl-btn" id="sidebar-toggle" title="Show/Hide Sidebar" aria-label="Show or hide sidebar"><img class="btn-icon" src="icons/sidebar.webp" alt=""></button>
+        <button class="ctrl-btn sidebar-toggle-bar" id="sidebar-toggle-bar" type="button" title="Show sidebar" aria-label="Show sidebar" aria-controls="sidebar" aria-expanded="false"><img class="btn-icon" src="icons/sidebar.webp" alt=""></button>
         <button class="ctrl-btn leave-btn" id="leave-btn" title="Leave" aria-label="Leave studio">✕</button>
       </div>
 
@@ -1609,6 +1643,10 @@
         </div>
         <span class="upload-label" id="upload-count"></span>
       </div>
+
+      <button class="sidebar-handle" id="sidebar-toggle" type="button" title="Show sidebar" aria-label="Show sidebar" aria-controls="sidebar" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
     </div>
 
     <!-- ═══════ PRODUCTION SIDEBAR ═══════ -->
@@ -4168,14 +4206,23 @@ document.getElementById("studio-cam-select").addEventListener("change", async (e
 // ═══════════════════════════════════════════════
 //  SIDEBAR & TABS
 // ═══════════════════════════════════════════════
-document.getElementById("sidebar-toggle").addEventListener("click", () => {
+// Two toggles share one state: the right-edge tab (desktop/tablet) and a
+// control-bar button (phones). Keep both labels in sync.
+const sidebarToggles = [document.getElementById("sidebar-toggle"), document.getElementById("sidebar-toggle-bar")].filter(Boolean);
+sidebarToggles.forEach((btn) => btn.addEventListener("click", () => {
   const sidebar = document.getElementById("sidebar");
-  sidebar.classList.toggle("active");
+  const open = sidebar.classList.toggle("active");
+  const label = open ? "Hide sidebar" : "Show sidebar";
+  sidebarToggles.forEach((t) => {
+    t.setAttribute("aria-expanded", String(open));
+    t.setAttribute("aria-label", label);
+    t.title = label;
+  });
   // Load server clips on first open
   if (sidebar.classList.contains("active") && serverClips.length === 0) {
     loadServerClips();
   }
-});
+}));
 
 // Sidebar resize drag
 (() => {
