@@ -85,7 +85,7 @@
   }
   .btn-primary {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     width: 100%;
     margin-top: 0.4rem;
   }
@@ -129,7 +129,7 @@
   .plugin-row-tab { color: var(--text-dim); font-size: 0.7rem; border: 1px solid var(--border); border-radius: 4px; padding: 0.1rem 0.4rem; }
 
   .status-msg { font-size: 0.85rem; margin-top: 0.8rem; min-height: 1.2em; }
-  .status-msg.success { color: #34d399; }
+  .status-msg.success { color: var(--green); }
   .status-msg.error { color: var(--accent); }
   .status-msg.info { color: var(--text-dim); }
 
@@ -145,8 +145,8 @@
     padding: 0.2rem 0.6rem;
     white-space: nowrap;
   }
-  .update-pill.current { background: rgba(52, 211, 153, 0.15); color: #34d399; }
-  .update-pill.available { background: rgba(239, 74, 82, 0.15); color: var(--accent); }
+  .update-pill.current { background: rgba(134, 187, 216, 0.15); color: var(--green); }
+  .update-pill.available { background: rgba(246, 174, 45, 0.15); color: var(--accent); }
   .update-pill.unknown { background: var(--surface-2); color: var(--text-dim); }
   .update-actions { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.8rem; flex-wrap: wrap; }
   .update-docker-hint {
@@ -277,12 +277,12 @@
 <script>
 const DEFAULTS = {
   brandName: "Podcast Studio",
-  accentColor: "#ef4a52",
-  bgColor: "#024",
-  surfaceColor: "#001327",
-  textColor: "#e8e6f0",
-  textDimColor: "#8a879a",
-  menuTextColor: "#8a879a",
+  accentColor: "#F6AE2D",
+  bgColor: "#2F4858",
+  surfaceColor: "#22343F",
+  textColor: "#F3F6F8",
+  textDimColor: "#B4C6D3",
+  menuTextColor: "#B4C6D3",
   logoUrl: "",
   backgroundUrl: "",
   disabledTabs: [],
@@ -409,7 +409,18 @@ function applyTheme(s) {
   root.setProperty("--text", s.textColor);
   root.setProperty("--text-dim", s.textDimColor);
   root.setProperty("--menu-text", s.menuTextColor);
-  root.setProperty("--accent", s.accentColor);
+  function onAccentFor(hex) {
+    // Pick dark or white text, whichever reads better on the accent color.
+    let h = String(hex || "").replace("#", "");
+    if (h.length === 3) h = h.split("").map(c => c + c).join("");
+    if (!/^[0-9a-fA-F]{6}/.test(h)) return "#1C2C36";
+    const lin = (i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    const L = 0.2126 * lin(0) + 0.7152 * lin(2) + 0.0722 * lin(4);
+    const vsWhite = 1.05 / (L + 0.05), vsDark = (L + 0.05) / (0.024 + 0.05);
+    return vsDark >= vsWhite ? "#1C2C36" : "#FFFFFF";
+  }
+    root.setProperty("--accent", s.accentColor);
+  root.setProperty("--on-accent", onAccentFor(s.accentColor));
 }
 
 function populateForm() {

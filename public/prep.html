@@ -20,24 +20,29 @@
   <script src="https://cdn.jsdelivr.net/gh/mdbassit/Wysi@0.6.3/dist/wysi.min.js"></script>
   <style>
     :root {
-      --bg:        #061528;
-      --bg-2:      #0a2243;
-      --bg-3:      #0e2c54;
-      --panel:     #0a2243;
-      --panel-2:   #08203e;
-      --line:      #1c4374;
-      --line-soft: #143560;
-      --ink:       #e6edf6;
-      --ink-2:     #bfd0e6;
-      --ink-3:     #8aa3c4;
-      --ink-4:     #5e7a9e;
-      --red:       #ef4a52;
-      --red-2:     #d83b43;
-      --red-soft:  rgba(239,74,82,.18);
-      --green:     #16b67d;
-      --green-2:   #0f9866;
-      --amber:     #f4b740;
-      --purple:    #8b5cf6;
+      /* Default palette: Charcoal Blue, Baltic Blue, Sky Reflection, Honey Bronze, Blaze Orange.
+         Look & Feel overrides the backgrounds, text and accent at runtime. */
+      --bg:        #2F4858;
+      --bg-2:      #22343F;
+      --bg-3:      #2A4150;
+      --panel:     #22343F;
+      --panel-2:   #1E2E38;
+      --line:      #43637A;
+      --line-soft: #3A5568;
+      --ink:       #F3F6F8;
+      --ink-2:     #D6E2EA;
+      --ink-3:     #B4C6D3;
+      --ink-4:     #8FA6B6;
+      --red:       #F6AE2D;
+      --red-2:     #E39A17;
+      --red-soft:  rgba(246,174,45,.18);
+      --on-accent: #1C2C36;
+      --danger:    #F26419;
+      --secondary: #33658A;
+      --green:     #86BBD8;
+      --green-2:   #6AA6C8;
+      --amber:     #F7A57A;
+      --purple:    #9CC3DB;
       /* legacy compat aliases */
       --surface:   var(--panel);
       --surface-2: var(--bg-2);
@@ -157,7 +162,7 @@
       transition: border-color .12s, background .12s;
     }
     .source-item:hover { background: var(--bg-3); border-color: var(--line); }
-    .source-item.active { background: rgba(239,74,82,.10); border-color: var(--red); }
+    .source-item.active { background: rgba(246,174,45,.10); border-color: var(--red); }
 
     .source-icon {
       width: 24px; height: 24px; border-radius: 6px;
@@ -169,10 +174,10 @@
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 14px; font-weight: 700; flex-shrink: 0;
     }
-    .si-red    { background: rgba(239,74,82,.15);  color: var(--red);    }
-    .si-amber  { background: rgba(244,183,64,.15); color: var(--amber);  }
+    .si-red    { background: rgba(246,174,45,.15);  color: var(--red);    }
+    .si-amber  { background: rgba(247,165,122,.15); color: var(--amber);  }
     .si-purple { background: rgba(139,92,246,.18); color: var(--purple); }
-    .si-green  { background: rgba(22,182,125,.15); color: var(--green);  }
+    .si-green  { background: rgba(134,187,216,.15); color: var(--green);  }
 
     .source-item-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
 
@@ -222,7 +227,7 @@
     #source-modal {
       position: fixed; inset: 0; z-index: 200;
       display: flex; align-items: center; justify-content: center;
-      background: rgba(4,12,26,.75); backdrop-filter: blur(4px);
+      background: rgba(22,34,42,.75); backdrop-filter: blur(4px);
     }
     #source-modal.hidden { display: none; }
     .source-modal-box {
@@ -308,7 +313,7 @@
     .iv-canvas.panning     { cursor: grabbing !important; }
     .iv-canvas.select-mode { cursor: crosshair !important; }
     .btn.iv-select-btn.sel-active {
-      background: rgba(244,183,64,.14) !important;
+      background: rgba(247,165,122,.14) !important;
       border-color: var(--amber) !important;
       color: var(--amber) !important;
     }
@@ -418,12 +423,12 @@
       transition: background .12s, border-color .12s;
       white-space: nowrap;
     }
-    .btn.primary { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn.primary { background: var(--red); color: var(--on-accent); border-color: var(--red); }
     .btn.primary:hover { background: var(--red-2); border-color: var(--red-2); }
     .btn.ghost { background: transparent; color: var(--ink-3); border-color: var(--line); }
     .btn.ghost:hover { background: var(--bg-3); color: var(--ink); }
-    .btn.green-btn { background: rgba(22,182,125,.15); color: var(--green); border-color: rgba(22,182,125,.3); }
-    .btn.green-btn:hover { background: rgba(22,182,125,.25); }
+    .btn.green-btn { background: rgba(134,187,216,.15); color: var(--green); border-color: rgba(134,187,216,.3); }
+    .btn.green-btn:hover { background: rgba(134,187,216,.25); }
     .btn.sm { padding: 5px 9px; font-size: 11px; }
 
     /* ─────────────────────────────────────────
@@ -448,7 +453,7 @@
     }
     .save-dot {
       width: 8px; height: 8px; border-radius: 50%;
-      background: var(--green); box-shadow: 0 0 0 3px rgba(22,182,125,.15);
+      background: var(--green); box-shadow: 0 0 0 3px rgba(134,187,216,.15);
       flex-shrink: 0;
     }
 
@@ -580,8 +585,8 @@
     .clip-embed-play {
       width: 44px; flex: 0 0 44px;
       display: flex; align-items: flex-start; justify-content: center; padding-top: 12px;
-      background: rgba(239,74,82,.18); color: var(--red); font-size: 16px;
-      border-right: 1px solid rgba(239,74,82,.25);
+      background: rgba(246,174,45,.18); color: var(--red); font-size: 16px;
+      border-right: 1px solid rgba(246,174,45,.25);
     }
     .clip-embed-meta { flex: 1; padding: 11px 14px 12px; }
     .clip-embed-ts {
@@ -598,16 +603,16 @@
     /* quote embed */
     .quote-embed-block {
       display: flex; align-items: stretch; margin: 10px 0;
-      background: linear-gradient(180deg, rgba(244,183,64,.08) 0%, rgba(244,183,64,.04) 100%);
-      border: 1px solid rgba(244,183,64,.35);
+      background: linear-gradient(180deg, rgba(247,165,122,.08) 0%, rgba(247,165,122,.04) 100%);
+      border: 1px solid rgba(247,165,122,.35);
       border-radius: 10px; overflow: hidden;
     }
     .quote-embed-icon {
       width: 44px; flex: 0 0 44px;
       display: flex; align-items: flex-start; justify-content: center; padding-top: 12px;
-      background: rgba(244,183,64,.18); color: var(--amber);
+      background: rgba(247,165,122,.18); color: var(--amber);
       font-size: 22px; font-weight: 700; font-family: Georgia, serif;
-      border-right: 1px solid rgba(244,183,64,.25);
+      border-right: 1px solid rgba(247,165,122,.25);
     }
     .quote-embed-meta { flex: 1; padding: 11px 14px 12px; }
     .quote-embed-src {
@@ -717,7 +722,7 @@
     .qc-header {
       display: flex; align-items: center; gap: 10px;
       padding: 10px 14px;
-      background: rgba(244,183,64,.10);
+      background: rgba(247,165,122,.10);
       border-bottom: 1px solid var(--line-soft);
     }
     .qc-icon {
@@ -741,8 +746,8 @@
       display: inline-flex; align-items: center; gap: 5px;
     }
     .qc-badge.done {
-      color: var(--green); background: rgba(22,182,125,.12);
-      border: 1px solid rgba(22,182,125,.35);
+      color: var(--green); background: rgba(134,187,216,.12);
+      border: 1px solid rgba(134,187,216,.35);
     }
     .qc-textarea {
       width: 100%; background: var(--panel-2); border: 1px solid var(--line);
@@ -1084,7 +1089,18 @@
       root.setProperty('--ink-3', s.textDimColor);
       root.setProperty('--ink-4', s.textDimColor);
       root.setProperty('--menu-text', s.menuTextColor);
+      function onAccentFor(hex) {
+        // Pick dark or white text, whichever reads better on the accent color.
+        let h = String(hex || "").replace("#", "");
+        if (h.length === 3) h = h.split("").map(c => c + c).join("");
+        if (!/^[0-9a-fA-F]{6}/.test(h)) return "#1C2C36";
+        const lin = (i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+        const L = 0.2126 * lin(0) + 0.7152 * lin(2) + 0.0722 * lin(4);
+        const vsWhite = 1.05 / (L + 0.05), vsDark = (L + 0.05) / (0.024 + 0.05);
+        return vsDark >= vsWhite ? "#1C2C36" : "#FFFFFF";
+      }
       root.setProperty('--red', s.accentColor);
+      root.setProperty('--on-accent', onAccentFor(s.accentColor));
       root.setProperty('--red-2', s.accentColor);
       const soft = hexToRgba(s.accentColor, 0.18);
       if (soft) root.setProperty('--red-soft', soft);
@@ -1095,7 +1111,7 @@
 <body>
 
   <!-- ══ Login overlay ══ -->
-  <div id="login-overlay" class="fixed inset-0 z-50 flex items-center justify-center" style="background:rgba(6,21,40,.97)">
+  <div id="login-overlay" class="fixed inset-0 z-50 flex items-center justify-center" style="background:rgba(30,46,56,.97)">
     <div style="background:var(--panel);border:1px solid var(--line)" class="rounded-xl shadow-2xl w-full max-w-xs p-6">
       <h2 class="text-lg font-bold mb-1 text-center">Podcast Studio Prep</h2>
       <p class="text-sm text-center mb-5" style="color:var(--ink-4)">Enter your name and the session password</p>
@@ -1115,7 +1131,7 @@
   </div>
 
   <!-- ══ Guest access blocked overlay ══ -->
-  <div id="guest-blocked-overlay" class="fixed inset-0 z-50 flex items-center justify-center hidden" style="background:rgba(6,21,40,.97)">
+  <div id="guest-blocked-overlay" class="fixed inset-0 z-50 flex items-center justify-center hidden" style="background:rgba(30,46,56,.97)">
     <div style="background:var(--panel);border:1px solid var(--line)" class="rounded-xl shadow-2xl w-full max-w-xs p-6 text-center">
       <h2 class="text-lg font-bold mb-2">Prep Access Disabled</h2>
       <p class="text-sm mb-5" style="color:var(--ink-4)">The host has disabled guest access to Prep. Sign in with a member or host password to continue.</p>
@@ -1736,11 +1752,11 @@
       saveIndicator.textContent = text;
       if (state === 'saved') {
         saveDot.style.background   = 'var(--green)';
-        saveDot.style.boxShadow    = '0 0 0 3px rgba(22,182,125,.15)';
+        saveDot.style.boxShadow    = '0 0 0 3px rgba(134,187,216,.15)';
         saveIndicator.style.color  = 'var(--ink-3)';
       } else if (state === 'unsaved') {
         saveDot.style.background   = 'var(--amber)';
-        saveDot.style.boxShadow    = '0 0 0 3px rgba(244,183,64,.15)';
+        saveDot.style.boxShadow    = '0 0 0 3px rgba(247,165,122,.15)';
         saveIndicator.style.color  = 'var(--amber)';
       } else {
         saveDot.style.background   = 'var(--ink-4)';
@@ -2333,9 +2349,9 @@
         ctx.fillRect(0, ry + rh, canvas.width, canvas.height - ry - rh);
         ctx.fillRect(0, ry, rx, rh);
         ctx.fillRect(rx + rw, ry, canvas.width - rx - rw, rh);
-        ctx.strokeStyle = '#f4b740'; ctx.lineWidth = 2; ctx.setLineDash([]);
+        ctx.strokeStyle = '#F7A57A'; ctx.lineWidth = 2; ctx.setLineDash([]);
         ctx.strokeRect(rx, ry, rw, rh);
-        ctx.fillStyle = '#f4b740';
+        ctx.fillStyle = '#F7A57A';
         [[rx,ry],[rx+rw,ry],[rx,ry+rh],[rx+rw,ry+rh]].forEach(([hx,hy]) => ctx.fillRect(hx-4,hy-4,8,8));
       }
 

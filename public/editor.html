@@ -57,7 +57,7 @@
   }
   .btn-primary {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
   }
   .btn-secondary {
     background: rgba(255,255,255,0.08);
@@ -177,7 +177,7 @@
     color: var(--text-dim);
     margin-left: auto;
   }
-  .align-status.ok { color: #4ade80; }
+  .align-status.ok { color: var(--green); }
   .align-status.err { color: var(--accent); }
 
   /* ── Markers ── */
@@ -204,14 +204,14 @@
     font-size: 0.78rem;
     padding: 0.25rem 0.6rem;
     border-radius: 999px;
-    border: 1px solid rgba(250, 204, 21, 0.4);
-    background: rgba(250, 204, 21, 0.1);
+    border: 1px solid rgba(247, 165, 122, 0.4);
+    background: rgba(247, 165, 122, 0.1);
     color: var(--text);
     cursor: pointer;
   }
   .marker-chip:hover {
-    border-color: rgba(250, 204, 21, 0.8);
-    background: rgba(250, 204, 21, 0.18);
+    border-color: rgba(247, 165, 122, 0.8);
+    background: rgba(247, 165, 122, 0.18);
   }
 
   /* ── Trim ── */
@@ -351,7 +351,7 @@
     color: var(--text-dim);
   }
   .export-status.processing { color: var(--accent); }
-  .export-status.done { color: #4ade80; }
+  .export-status.done { color: var(--green); }
   .export-status.error { color: var(--accent); }
 
   .export-download {
@@ -860,7 +860,7 @@ function syncRegionToTrim() {
   const region = activeRegionsPlugin.addRegion({
     start,
     end,
-    color: 'rgba(239, 74, 82, 0.12)',
+    color: 'rgba(246, 174, 45, 0.12)',
     drag: true,
     resize: true,
   });
@@ -915,7 +915,7 @@ async function renderWaveforms() {
       container: wfDiv,
       url: t.downloadUrl,
       waveColor: 'rgba(139, 135, 175, 0.7)',
-      progressColor: 'rgba(239, 74, 82, 0.75)',
+      progressColor: 'rgba(246, 174, 45, 0.75)',
       cursorColor: 'rgba(255,255,255,0.6)',
       cursorWidth: 1,
       height: 60,
@@ -928,7 +928,7 @@ async function renderWaveforms() {
     if (i === 0) {
       const regPlugin = ws.registerPlugin(RegionsPlugin.create());
       activeRegionsPlugin = regPlugin;
-      regPlugin.enableDragSelection({ color: 'rgba(239, 74, 82, 0.12)' });
+      regPlugin.enableDragSelection({ color: 'rgba(246, 174, 45, 0.12)' });
       regPlugin.on('region-created', (region) => {
         regPlugin.getRegions().forEach((r) => { if (r !== region) r.remove(); });
         editState.trim.startSec = region.start;
@@ -1007,7 +1007,7 @@ function renderMarkerRegions(plugin) {
     plugin.addRegion({
       start: m.offsetSec,
       content,
-      color: 'rgba(250, 204, 21, 0.9)',
+      color: 'rgba(247, 165, 122, 0.9)',
       drag: false,
       resize: false,
     });

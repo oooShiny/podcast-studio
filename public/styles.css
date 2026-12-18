@@ -1,18 +1,23 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
 
 :root {
-  --bg: #024;
-  --surface: #001327;
-  --surface-2: #024;
-  --border: #2a2a38;
-  --text: #e8e6f0;
-  --text-dim: #8a879a;
-  --menu-text: #8a879a;
-  --accent: #ef4a52;
-  --accent-glow: rgba(239, 74, 82, 0.25);
-  --green: #34d399;
-  --green-glow: rgba(52, 211, 153, 0.2);
-  --amber: #fbbf24;
+  /* Default palette: Charcoal Blue, Baltic Blue, Sky Reflection, Honey Bronze, Blaze Orange.
+     --bg, --surface, --text, --text-dim, --menu-text and --accent are overridden at runtime by Look & Feel. */
+  --bg: #2F4858;
+  --surface: #22343F;
+  --surface-2: #2A4150;
+  --border: #43637A;
+  --text: #F3F6F8;
+  --text-dim: #B4C6D3;
+  --menu-text: #B4C6D3;
+  --accent: #F6AE2D;
+  --on-accent: #1C2C36;
+  --accent-glow: rgba(246, 174, 45, 0.25);
+  --secondary: #33658A;
+  --danger: #F26419;
+  --green: #86BBD8;
+  --green-glow: rgba(134, 187, 216, 0.2);
+  --amber: #F7A57A;
   --radius: 12px;
 }
 
