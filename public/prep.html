@@ -15,7 +15,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/mdbassit/Wysi@0.6.3/dist/wysi.min.css">
   <script src="https://cdn.jsdelivr.net/gh/mdbassit/Wysi@0.6.3/dist/wysi.min.js"></script>
   <style>
@@ -43,6 +43,12 @@
       --green-2:   #6AA6C8;
       --amber:     #F7A57A;
       --purple:    #9CC3DB;
+      /* Type and texture, matching styles.css and doyourpod.com */
+      --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+      --font-body: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+      --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cdefs%3E%3Cpattern id='h' width='6' height='6' patternUnits='userSpaceOnUse'%3E%3Crect width='6' height='1' fill='%23fff' fill-opacity='.55'/%3E%3Crect y='4' width='6' height='1' fill='%23000' fill-opacity='.6'/%3E%3C/pattern%3E%3Cpattern id='v' width='6' height='6' patternUnits='userSpaceOnUse'%3E%3Crect width='1' height='6' fill='%23fff' fill-opacity='.55'/%3E%3Crect x='4' width='1' height='6' fill='%23000' fill-opacity='.6'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='60' height='60' fill='url(%23h)'/%3E%3Crect x='60' width='60' height='60' fill='url(%23v)'/%3E%3Crect y='60' width='60' height='60' fill='url(%23v)'/%3E%3Crect x='60' y='60' width='60' height='60' fill='url(%23h)'/%3E%3C/svg%3E");
+      --texture-opacity: .05;
       /* legacy compat aliases */
       --surface:   var(--panel);
       --surface-2: var(--bg-2);
@@ -61,16 +67,22 @@
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: 'Inter', sans-serif;
+      font-family: var(--font-body);
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background-image: var(--texture); background-size: 120px 120px; opacity: var(--texture-opacity);
+    }
+    h1, h2 { font-family: var(--font-display); letter-spacing: -0.01em; }
 
     video { width: 100%; max-width: 100%; }
 
     kbd {
       background: var(--bg-3);
       border: 1px solid var(--line);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -82,7 +94,7 @@
       font-size: .75rem;
     }
 
-    .mono { font-family: 'JetBrains Mono', monospace; }
+    .mono { font-family: var(--font-mono); }
 
     /* ── Outer wrapper ── */
     .outer-wrapper {
@@ -125,14 +137,14 @@
     }
 
     .rail-group-title {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: .18em;
       color: var(--ink-4);
     }
 
     .rail-group-count {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 10px;
       color: var(--ink-4);
       opacity: .6;
@@ -192,15 +204,15 @@
       font-size: 10.5px; color: var(--ink-4);
       display: flex; align-items: center; gap: 6px;
     }
-    .source-item-kind .kind-lbl { font-family: 'JetBrains Mono', monospace; letter-spacing: .08em; }
+    .source-item-kind .kind-lbl { font-family: var(--font-mono); letter-spacing: .08em; }
 
     .source-item-captures {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 9.5px; color: var(--green); letter-spacing: .1em; margin-top: 2px;
     }
     .source-item-auto {
       display: inline-flex; align-items: center; gap: 4px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 9px; color: var(--ink-3); letter-spacing: .12em;
       margin-top: 2px;
       background: rgba(255,255,255,.04);
@@ -212,7 +224,7 @@
       display: flex; align-items: center; justify-content: center; gap: 6px;
       padding: 8px 12px;
       background: transparent; border: 1px solid var(--line); border-radius: 8px;
-      color: var(--ink-3); font: 600 12px/1 'Inter', sans-serif; cursor: pointer;
+      color: var(--ink-3); font: 600 12px/1 var(--font-body); cursor: pointer;
       transition: border-color .12s, color .12s;
     }
     .add-source-btn:hover { border-color: var(--ink-3); color: var(--ink); }
@@ -240,7 +252,7 @@
       display: flex; align-items: center; justify-content: space-between;
       padding: 18px 20px 0;
     }
-    .sm-title { font: 700 15px/1 'Inter', sans-serif; color: var(--ink); }
+    .sm-title { font: 700 15px/1 var(--font-body); color: var(--ink); }
     .sm-close {
       background: none; border: none; color: var(--ink-3); font-size: 18px;
       cursor: pointer; line-height: 1; padding: 2px 6px; border-radius: 4px;
@@ -250,7 +262,7 @@
       display: flex; gap: 0; padding: 14px 20px 0; border-bottom: 1px solid var(--line);
     }
     .sm-tab {
-      padding: 8px 16px; font: 600 12.5px/1 'Inter', sans-serif;
+      padding: 8px 16px; font: 600 12.5px/1 var(--font-body);
       background: none; border: none; border-bottom: 2px solid transparent;
       color: var(--ink-3); cursor: pointer; margin-bottom: -1px;
     }
@@ -274,7 +286,7 @@
     .sm-url-input {
       flex: 1; padding: 9px 12px;
       background: var(--bg-3); border: 1px solid var(--line); border-radius: 8px;
-      color: var(--ink); font: 13px/1 'Inter', sans-serif; outline: none;
+      color: var(--ink); font: 13px/1 var(--font-body); outline: none;
     }
     .sm-url-input:focus { border-color: var(--red); }
     .sm-msg { margin-top: 12px; font-size: 12px; min-height: 18px; }
@@ -292,7 +304,7 @@
     }
     .iv-zoom-label {
       font-size: 11px; color: var(--ink-3); min-width: 38px; text-align: center;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
     }
     .iv-wrap {
       flex: 1; min-height: 400px;
@@ -331,15 +343,15 @@
       background: var(--bg-2);
     }
     .reading-url-domain {
-      font: 500 11px/1 'JetBrains Mono', monospace; color: var(--ink-4);
+      font: 500 11px/1 var(--font-mono); color: var(--ink-4);
       letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px;
     }
-    .reading-url-title { font: 700 15px/1.3 'Inter', sans-serif; color: var(--ink); margin-bottom: 6px; }
+    .reading-url-title { font: 700 15px/1.3 var(--font-body); color: var(--ink); margin-bottom: 6px; }
     .reading-url-desc  { font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
     .reading-url-open {
       display: inline-block; margin-top: 12px; padding: 7px 14px;
       background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px;
-      color: var(--ink-2); font: 600 12px/1 'Inter', sans-serif; text-decoration: none;
+      color: var(--ink-2); font: 600 12px/1 var(--font-body); text-decoration: none;
       transition: border-color .12s;
     }
     .reading-url-open:hover { border-color: var(--ink-3); color: var(--ink); }
@@ -377,7 +389,7 @@
     .source-rename-input {
       width: 100%; background: var(--bg-2); border: 1px solid var(--red);
       border-radius: 4px; padding: 2px 6px; color: var(--ink);
-      font: 600 12.5px/1.4 'Inter', sans-serif; outline: none;
+      font: 600 12.5px/1.4 var(--font-body); outline: none;
     }
 
     /* ─────────────────────────────────────────
@@ -407,7 +419,7 @@
       background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
     }
     .clip-ts {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 12px; color: var(--red); min-width: 64px; text-align: center;
     }
     .clip-sep { width: 1px; height: 22px; background: var(--line-soft); margin: 0 2px; }
@@ -418,7 +430,7 @@
     .btn {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 7px 12px; border-radius: 8px;
-      font: 600 12px/1 'Inter', sans-serif; cursor: pointer;
+      font: 600 12px/1 var(--font-body); cursor: pointer;
       border: 1px solid transparent;
       transition: background .12s, border-color .12s;
       white-space: nowrap;
@@ -461,13 +473,13 @@
     .presence-avatar {
       width: 22px; height: 22px; border-radius: 50%;
       color: #0a0a0a; font-weight: 700; font-size: 10px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       display: inline-flex; align-items: center; justify-content: center;
       border: 2px solid var(--panel);
     }
     .presence-avatar + .presence-avatar { margin-left: -7px; }
     .presence-label {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       font-size: 10px; color: var(--ink-4); letter-spacing: .1em; margin-left: 7px;
     }
 
@@ -485,7 +497,7 @@
       border: 1px solid transparent;
       border-bottom: 1px solid transparent;
       border-top-left-radius: 7px; border-top-right-radius: 7px;
-      color: var(--ink-3); font: 500 12.5px/1 'Inter', sans-serif;
+      color: var(--ink-3); font: 500 12.5px/1 var(--font-body);
       cursor: pointer; margin-bottom: -1px; position: relative;
       transition: color .12s;
     }
@@ -498,7 +510,7 @@
     }
     .d-tab-icon { font-size: 10px; color: var(--ink-4); }
     .you-chip {
-      font-family: 'JetBrains Mono', monospace; font-size: 9px;
+      font-family: var(--font-mono); font-size: 9px;
       color: var(--purple); background: rgba(139,92,246,.14);
       border: 1px solid rgba(139,92,246,.3); border-radius: 3px;
       padding: 1px 4px; letter-spacing: .1em; margin-left: 2px;
@@ -507,7 +519,7 @@
       display: flex; align-items: center; gap: 8px;
       padding: 8px 6px 10px; font-size: 11px; color: var(--ink-4);
     }
-    .shared-dot { font-family: 'JetBrains Mono', monospace; letter-spacing: .1em; }
+    .shared-dot { font-family: var(--font-mono); letter-spacing: .1em; }
     .sd-green  { color: var(--green); }
     .sd-purple { color: var(--purple); }
 
@@ -590,7 +602,7 @@
     }
     .clip-embed-meta { flex: 1; padding: 11px 14px 12px; }
     .clip-embed-ts {
-      font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      font-family: var(--font-mono); font-size: 11px;
       color: var(--red); letter-spacing: .05em; margin-bottom: 4px;
     }
     .clip-embed-label { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.3; }
@@ -616,7 +628,7 @@
     }
     .quote-embed-meta { flex: 1; padding: 11px 14px 12px; }
     .quote-embed-src {
-      font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+      font-family: var(--font-mono); font-size: 10.5px;
       color: var(--amber); letter-spacing: .08em; margin-bottom: 6px;
     }
     .quote-embed-text {
@@ -645,13 +657,13 @@
     }
     .excerpt-thumb-tag {
       position: absolute; bottom: 4px; left: 4px;
-      font-family: 'JetBrains Mono', monospace; font-size: 8px;
+      font-family: var(--font-mono); font-size: 8px;
       color: #3a3327; letter-spacing: .12em;
       background: rgba(245,239,226,.85); padding: 1px 4px; border-radius: 2px;
     }
     .excerpt-embed-meta { flex: 1; padding: 11px 14px 12px; }
     .excerpt-embed-src {
-      font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+      font-family: var(--font-mono); font-size: 10.5px;
       color: var(--purple); letter-spacing: .08em; margin-bottom: 5px;
     }
     .excerpt-embed-caption { font-size: 14px; color: var(--ink); line-height: 1.4; }
@@ -667,7 +679,7 @@
       display: inline-block; cursor: pointer;
       background: var(--bg-3); border: 1px solid var(--line); border-radius: 4px;
       padding: 1px 6px; font-size: .7rem;
-      font-family: 'JetBrains Mono', monospace; color: var(--red);
+      font-family: var(--font-mono); color: var(--red);
       margin: 2px 2px 0 0; transition: background .1s;
     }
     .ts-chip:hover { background: var(--bg-2); text-decoration: underline; }
@@ -733,11 +745,11 @@
     }
     .qc-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .qc-label {
-      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      font-family: var(--font-mono); font-size: 10px;
       letter-spacing: .15em; color: var(--ink-4); margin-bottom: 4px;
     }
     .qc-badge {
-      font-family: 'JetBrains Mono', monospace; font-size: 10px;
+      font-family: var(--font-mono); font-size: 10px;
       border-radius: 4px; padding: 2px 6px; letter-spacing: .12em;
     }
     .qc-badge.loading {
@@ -757,7 +769,7 @@
     .qc-input {
       width: 100%; background: var(--panel-2); border: 1px solid var(--line);
       border-radius: 7px; padding: 8px 10px; color: var(--ink);
-      font: 500 13px/1.3 'Inter', sans-serif; outline: none;
+      font: 500 13px/1.3 var(--font-body); outline: none;
     }
     .qc-textarea:focus, .qc-input:focus { border-color: var(--amber); outline: none; }
     .qc-skel-wrap { position: relative; }
@@ -872,14 +884,14 @@
         font-weight: 700;
         letter-spacing: .15em;
         color: var(--ink-3);
-        font-family: 'JetBrains Mono', monospace;
+        font-family: var(--font-mono);
         text-transform: uppercase;
       }
 
       .source-rail-mobile-count {
         font-size: 11px;
         color: var(--ink-4);
-        font-family: 'JetBrains Mono', monospace;
+        font-family: var(--font-mono);
         flex: 1;
       }
 
@@ -991,7 +1003,7 @@
       color: #fff;
       border: none;
       font-size: .6rem;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-mono);
       text-align: center;
       padding: 2px 0;
       cursor: pointer;

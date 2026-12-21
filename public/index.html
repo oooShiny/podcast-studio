@@ -56,6 +56,8 @@
   .brand-logo-img.has-logo { display: inline-block; }
   .lobby-logo-img.has-logo { max-height: 56px; margin: 0 auto 1rem; }
   .header-logo-img.has-logo { height: 1.6em; vertical-align: middle; margin-right: 0.5rem; border-radius: 4px; }
+  /* The page texture stays out of the recording stage, so video tiles sit on a plain ground. */
+  .grid-area { background-color: var(--bg); }
   .grid-area.has-bg-image { background-size: cover; background-position: center; }
 
   .lobby-sub {
@@ -146,7 +148,7 @@
   }
 
   .studio-room {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.8rem;
     color: var(--text-dim);
     background: var(--surface-2);
@@ -155,7 +157,7 @@
   }
 
   .studio-timer {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 1.1rem;
     color: var(--text-dim);
   }
@@ -647,7 +649,7 @@
   }
 
   .countdown-number {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 8rem;
     font-weight: 700;
     color: var(--accent);
@@ -713,7 +715,7 @@
 
   .upload-status .upload-label {
     white-space: nowrap;
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.75rem;
   }
 
@@ -936,7 +938,7 @@
   }
 
   .clip-duration {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.7rem;
     color: var(--text-dim);
   }
@@ -1059,7 +1061,7 @@
   }
 
   .opp-record {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.9rem;
     color: var(--accent);
     font-weight: 600;
@@ -1138,7 +1140,7 @@
   .opp-draft td {
     padding: 0.2rem 0.35rem;
     border-bottom: 1px solid var(--border);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.72rem;
   }
 
@@ -1198,7 +1200,7 @@
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
-    font-family: 'DM Sans', sans-serif;
+    font-family: var(--font-body);
     font-size: 0.85rem;
     padding: 0.4rem 0.6rem;
     outline: none;
@@ -1470,7 +1472,7 @@
   }
 
   .demo-modal-item code {
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
     font-size: 0.8rem;
     background: rgba(255,255,255,0.07);
     padding: 0.05rem 0.3rem;
