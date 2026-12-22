@@ -141,6 +141,14 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check("prep-join with token ok", (await wsMsgs({ type: "prep-join", room: "prep:g1", username: "x", token: G })).some((m) => m.type === "prep-room-info"));
 
 
+  // Stored colors that equal the pre-2026-12 defaults give way to the new palette; custom ones stay.
+  fs.writeFileSync(path.join(D, "studio-settings.json"), JSON.stringify({
+    brandName: "My Show", accentColor: "#EF4A52", bgColor: "#002244", surfaceColor: "#123456", textColor: "#e8e6f0",
+  }));
+  const ss = await (await fetch(B + "/api/studio-settings")).json();
+  check("old default colors dropped", ss.accentColor === "#F6AE2D" && ss.bgColor === "#2F4858" && ss.textColor === "#F3F6F8", JSON.stringify(ss));
+  check("custom colors kept", ss.surfaceColor === "#123456" && ss.brandName === "My Show");
+
   let last; for (let i = 0; i < 25; i++) last = (await auth("wrong")).r.status;
   check("auth rate-limited", last === 429, String(last));
   check("health", (await fetch(B + "/api/health")).status === 200);
