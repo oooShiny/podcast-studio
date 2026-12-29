@@ -5,6 +5,12 @@
 # Rooms live in memory, so this machine must stay running: stopping it ends
 # every open room and invalidates every host and guest link.
 #
+# Anonymous usage counts are saved to /data/free-stats.json on the
+# "free_data" volume, so they survive deploys. Create it once before the first
+# deploy with this config:
+#   fly volumes create free_data -a doyourpod-free -r iad -s 1
+# and set FREE_STATS_TOKEN as a secret to read them at /api/free-stats.
+#
 # TURN is deliberately not configured here (relay bandwidth is the one cost
 # that grows with use). Set TURN_KEY_ID / TURN_KEY_API_TOKEN as secrets to
 # turn it on.
@@ -16,6 +22,11 @@ primary_region = "iad"
 [env]
   FREE_MODE = "1"
   PORT = "3000"
+  DATA_DIR = "/data"
+
+[mounts]
+  source = "free_data"
+  destination = "/data"
 
 [http_service]
   internal_port = 3000

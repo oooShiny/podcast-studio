@@ -50,6 +50,7 @@ Edit `.env` and fill in your own values:
 | `ALLOWED_ORIGIN` | No | Extra origin allowed to call the API cross-origin (CORS); same-origin only if unset, in every mode. `DEMO_ALLOWED_ORIGIN` is accepted as the old name |
 | `FREE_MODE` | No | Public, studio-only instance with room-scoped access and local-only recording — see [Free Studio Mode](#free-studio-mode) |
 | `FREE_MAX_ROOMS` / `FREE_MAX_PARTICIPANTS` / `FREE_ROOM_IDLE_MINUTES` | No — default `200` / `5` / `120` | Capacity limits for `FREE_MODE` |
+| `FREE_STATS_TOKEN` | No | Turns on `GET /api/free-stats` (anonymous usage counts) for `FREE_MODE`; send it as `Authorization: Bearer <token>`. Unset, the endpoint 404s |
 
 > If a role password is left unset, that role falls back to an insecure default (`host123` / `member123` / `guest`, see `lib/auth.js`). Always set your own before running anywhere beyond `localhost`.
 
@@ -224,6 +225,23 @@ room, so a token from one room can't be used in another.
 - Run it as its own deployment, separate from any demo or private instance.
 - `deploy/fly.free.toml` is a ready-made Fly.io config. Keep the machine running:
   rooms live in memory, so a stop or restart ends every open room.
+
+### Usage counts
+
+A free instance keeps anonymous running totals: rooms created, rooms that two or more
+people actually used, joins, takes and minutes recorded, the most people in each room,
+and how often people were turned away (room full, instance at capacity, rate limit).
+Each count is kept as an all-time total and per UTC day. Only numbers are stored: no
+IPs, names, room IDs, browser details or chat.
+
+- Counts are saved to `free-stats.json` in `DATA_DIR` once a minute and on shutdown.
+  Put `DATA_DIR` on a volume to keep them across deploys (`deploy/fly.free.toml` does).
+- Set `FREE_STATS_TOKEN` to read them:
+  `curl -H "Authorization: Bearer $FREE_STATS_TOKEN" https://<host>/api/free-stats`.
+  The response also shows what's live right now (open rooms, people connected, takes
+  in progress). Minutes from a take still running are added when it stops.
+- Recording time is the host's start-to-stop span. The server never sees the audio, so
+  a take the host never stops is counted until the room empties.
 
 ## TURN Relay (optional)
 
