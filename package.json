@@ -6,7 +6,7 @@
   "license": "AGPL-3.0-only",
   "scripts": {
     "start": "node server.js",
-    "test": "node test/server.test.js"
+    "test": "node test/server.test.js && node test/free-stats.test.js"
   },
   "dependencies": {
     "dotenv": "^17.4.2",

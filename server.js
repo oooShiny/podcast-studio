@@ -165,6 +165,7 @@ const FREE_API_ROUTES = new Set([
   "GET /api/ice-servers",
   "POST /api/rooms",
   "POST /api/rooms/join",
+  "GET /api/free-stats", // 404s unless FREE_STATS_TOKEN is set and presented
   "POST /api/upload-chunk",
   "POST /api/finalize",
 ]);
